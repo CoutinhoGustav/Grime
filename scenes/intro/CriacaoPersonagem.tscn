@@ -1,0 +1,354 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/ui/CriacaoPersonagem.gd" id="1_cria"]
+[ext_resource type="Script" path="res://src/entities/PlayerSprite.gd" id="2_psprite"]
+
+[node name="CriacaoPersonagem" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cria")
+
+[node name="BG" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09, 0.09, 0.12, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 20
+
+[node name="RootVBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderLabel" type="Label" parent="Margin/RootVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "ESPELHO DO QUARTO — MONTE SEU VISUAL"
+horizontal_alignment = 1
+
+[node name="ContentHBox" type="HBoxContainer" parent="Margin/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="LeftPanel" type="PanelContainer" parent="Margin/RootVBox/ContentHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.35
+
+[node name="VBox" type="VBoxContainer" parent="Margin/RootVBox/ContentHBox/LeftPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NomeRow" type="HBoxContainer" parent="Margin/RootVBox/ContentHBox/LeftPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NomeLabel" type="Label" parent="Margin/RootVBox/ContentHBox/LeftPanel/VBox/NomeRow"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Nome:"
+
+[node name="NomeInput" type="LineEdit" parent="Margin/RootVBox/ContentHBox/LeftPanel/VBox/NomeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+max_length = 14
+placeholder_text = "Seu nome..."
+
+[node name="GeneroHBox" type="HBoxContainer" parent="Margin/RootVBox/ContentHBox/LeftPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="GeneroLbl" type="Label" parent="Margin/RootVBox/ContentHBox/LeftPanel/VBox/GeneroHBox"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Estilo:"
+
+[node name="BtnMenino" type="Button" parent="Margin/RootVBox/ContentHBox/LeftPanel/VBox/GeneroHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "Menino"
+
+[node name="BtnMenina" type="Button" parent="Margin/RootVBox/ContentHBox/LeftPanel/VBox/GeneroHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "Menina"
+
+[node name="PeleHBox" type="HBoxContainer" parent="Margin/RootVBox/ContentHBox/LeftPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PeleLbl" type="Label" parent="Margin/RootVBox/ContentHBox/LeftPanel/VBox/PeleHBox"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Pele:"
+
+[node name="BtnPelePrev" type="Button" parent="Margin/RootVBox/ContentHBox/LeftPanel/VBox/PeleHBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = " < "
+
+[node name="PeleIcon" type="TextureRect" parent="Margin/RootVBox/ContentHBox/LeftPanel/VBox/PeleHBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PeleNomeLabel" type="Label" parent="Margin/RootVBox/ContentHBox/LeftPanel/VBox/PeleHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Dourado"
+horizontal_alignment = 1
+
+[node name="BtnPeleNext" type="Button" parent="Margin/RootVBox/ContentHBox/LeftPanel/VBox/PeleHBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = " > "
+
+[node name="RostoHBox" type="HBoxContainer" parent="Margin/RootVBox/ContentHBox/LeftPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RostoLbl" type="Label" parent="Margin/RootVBox/ContentHBox/LeftPanel/VBox/RostoHBox"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Rosto:"
+
+[node name="BtnRostoPrev" type="Button" parent="Margin/RootVBox/ContentHBox/LeftPanel/VBox/RostoHBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = " < "
+
+[node name="RostoLabel" type="Label" parent="Margin/RootVBox/ContentHBox/LeftPanel/VBox/RostoHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Visual #01"
+horizontal_alignment = 1
+
+[node name="BtnRostoNext" type="Button" parent="Margin/RootVBox/ContentHBox/LeftPanel/VBox/RostoHBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = " > "
+
+[node name="SlotsVBox" type="VBoxContainer" parent="Margin/RootVBox/ContentHBox/LeftPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="RightPanel" type="PanelContainer" parent="Margin/RootVBox/ContentHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="Margin/RootVBox/ContentHBox/RightPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PreviewHBox" type="HBoxContainer" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="PortraitFrame" type="ColorRect" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox/PreviewHBox"]
+custom_minimum_size = Vector2(150, 160)
+layout_mode = 2
+color = Color(0.76, 0.8, 0.82, 1)
+
+[node name="PortraitRect" type="TextureRect" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox/PreviewHBox/PortraitFrame"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MirrorFrame" type="ColorRect" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox/PreviewHBox"]
+custom_minimum_size = Vector2(150, 160)
+layout_mode = 2
+color = Color(0.24, 0.31, 0.36, 1)
+
+[node name="SpriteAnchor" type="Control" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox/PreviewHBox/MirrorFrame"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -14.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="PlayerSprite" type="Node2D" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox/PreviewHBox/MirrorFrame/SpriteAnchor"]
+texture_filter = 1
+scale = Vector2(3.4, 3.4)
+script = ExtResource("2_psprite")
+
+[node name="BtnGirar" type="Button" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Girar Ângulo (Frente / Lado / Costas)"
+
+[node name="OutfitIconsHBox" type="HBoxContainer" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="CabecaBox" type="ColorRect" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox/OutfitIconsHBox"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+color = Color(0.16, 0.18, 0.22, 1)
+
+[node name="CabecaIcon" type="TextureRect" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox/OutfitIconsHBox/CabecaBox"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TorsoBox" type="ColorRect" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox/OutfitIconsHBox"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+color = Color(0.16, 0.18, 0.22, 1)
+
+[node name="TorsoIcon" type="TextureRect" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox/OutfitIconsHBox/TorsoBox"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CalcaBox" type="ColorRect" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox/OutfitIconsHBox"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+color = Color(0.16, 0.18, 0.22, 1)
+
+[node name="CalcaIcon" type="TextureRect" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox/OutfitIconsHBox/CalcaBox"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CalcadoBox" type="ColorRect" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox/OutfitIconsHBox"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+color = Color(0.16, 0.18, 0.22, 1)
+
+[node name="CalcadoIcon" type="TextureRect" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox/OutfitIconsHBox/CalcadoBox"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AcessorioBox" type="ColorRect" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox/OutfitIconsHBox"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+color = Color(0.16, 0.18, 0.22, 1)
+
+[node name="AcessorioIcon" type="TextureRect" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox/OutfitIconsHBox/AcessorioBox"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DescPecaLabel" type="Label" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Dica: combinar cores ou estilos aumenta sua Sinergia!"
+autowrap_mode = 3
+
+[node name="StatsLabel" type="Label" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox"]
+modulate = Color(0.95, 0.86, 0.5, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "EST 0 | MOB 0 | DIS 0"
+horizontal_alignment = 1
+
+[node name="BtnConfirmar" type="Button" parent="Margin/RootVBox/ContentHBox/RightPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "VER CARTEIRINHA >"
+
+[connection signal="pressed" from="Margin/RootVBox/ContentHBox/LeftPanel/VBox/PeleHBox/BtnPelePrev" to="." method="_on_btn_pele_prev_pressed"]
+[connection signal="pressed" from="Margin/RootVBox/ContentHBox/LeftPanel/VBox/PeleHBox/BtnPeleNext" to="." method="_on_btn_pele_next_pressed"]
+[connection signal="pressed" from="Margin/RootVBox/ContentHBox/LeftPanel/VBox/RostoHBox/BtnRostoPrev" to="." method="_on_btn_rosto_prev_pressed"]
+[connection signal="pressed" from="Margin/RootVBox/ContentHBox/LeftPanel/VBox/RostoHBox/BtnRostoNext" to="." method="_on_btn_rosto_next_pressed"]
+[connection signal="pressed" from="Margin/RootVBox/ContentHBox/RightPanel/VBox/BtnGirar" to="." method="_on_btn_girar_pressed"]
+[connection signal="pressed" from="Margin/RootVBox/ContentHBox/RightPanel/VBox/BtnConfirmar" to="." method="_on_btn_confirmar_pressed"]

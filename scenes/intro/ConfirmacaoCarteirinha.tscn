@@ -1,0 +1,216 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/ui/ConfirmacaoCarteirinha.gd" id="1_conf"]
+[ext_resource type="Script" path="res://src/entities/PlayerSprite.gd" id="2_psprite"]
+
+[node name="ConfirmacaoCarteirinha" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_conf")
+
+[node name="BG" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.09, 0.11, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(900, 580)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Center/Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TituloFaixa" type="ColorRect" parent="Center/Card/Margin/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+color = Color(0.18, 0.36, 0.34, 1)
+
+[node name="TituloTexto" type="Label" parent="Center/Card/Margin/VBox/TituloFaixa"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "E.E. VILA NOVA  —  FICHA & PASSE DO BAIRRO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TopHBox" type="HBoxContainer" parent="Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="FotoFrame" type="ColorRect" parent="Center/Card/Margin/VBox/TopHBox"]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+color = Color(0.75, 0.8, 0.78, 1)
+
+[node name="PortraitRect" type="TextureRect" parent="Center/Card/Margin/VBox/TopHBox/FotoFrame"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SpriteFrame" type="ColorRect" parent="Center/Card/Margin/VBox/TopHBox"]
+custom_minimum_size = Vector2(120, 140)
+layout_mode = 2
+color = Color(0.22, 0.28, 0.33, 1)
+
+[node name="SpriteAnchor" type="Control" parent="Center/Card/Margin/VBox/TopHBox/SpriteFrame"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="PlayerSprite" type="Node2D" parent="Center/Card/Margin/VBox/TopHBox/SpriteFrame/SpriteAnchor"]
+texture_filter = 1
+scale = Vector2(3.0, 3.0)
+script = ExtResource("2_psprite")
+
+[node name="DadosVBox" type="VBoxContainer" parent="Center/Card/Margin/VBox/TopHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="NomeLabel" type="Label" parent="Center/Card/Margin/VBox/TopHBox/DadosVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "JUNO"
+
+[node name="InfoLabel" type="Label" parent="Center/Card/Margin/VBox/TopHBox/DadosVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Estudante  •  Matrícula VN-2026-042"
+
+[node name="CarimboLabel" type="Label" parent="Center/Card/Margin/VBox/TopHBox/DadosVBox"]
+modulate = Color(0.95, 0.45, 0.42, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "[ CARIMBO: PRONTO PRO CORRE ]"
+
+[node name="KitHBox" type="HBoxContainer" parent="Center/Card/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="IconsVBox" type="VBoxContainer" parent="Center/Card/Margin/VBox/KitHBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="IconsRow" type="HBoxContainer" parent="Center/Card/Margin/VBox/KitHBox/IconsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CabecaIcon" type="TextureRect" parent="Center/Card/Margin/VBox/KitHBox/IconsVBox/IconsRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TorsoIcon" type="TextureRect" parent="Center/Card/Margin/VBox/KitHBox/IconsVBox/IconsRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CalcaIcon" type="TextureRect" parent="Center/Card/Margin/VBox/KitHBox/IconsVBox/IconsRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IconsRow2" type="HBoxContainer" parent="Center/Card/Margin/VBox/KitHBox/IconsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="CalcadoIcon" type="TextureRect" parent="Center/Card/Margin/VBox/KitHBox/IconsVBox/IconsRow2"]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AcessorioIcon" type="TextureRect" parent="Center/Card/Margin/VBox/KitHBox/IconsVBox/IconsRow2"]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PecasLabel" type="Label" parent="Center/Card/Margin/VBox/KitHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Peças..."
+vertical_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="Center/Card/Margin/VBox"]
+modulate = Color(0.95, 0.84, 0.48, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "EST 0 | MOB 0 | DIS 0 | SIN 0 | LÁB 0"
+horizontal_alignment = 1
+
+[node name="BotoesHBox" type="HBoxContainer" parent="Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="BtnVoltar" type="Button" parent="Center/Card/Margin/VBox/BotoesHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "< AJUSTAR VISUAL"
+
+[node name="BtnSairCasa" type="Button" parent="Center/Card/Margin/VBox/BotoesHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "SAIR DE CASA (INICIAR) >"
+
+[connection signal="pressed" from="Center/Card/Margin/VBox/BotoesHBox/BtnVoltar" to="." method="_on_btn_voltar_pressed"]
+[connection signal="pressed" from="Center/Card/Margin/VBox/BotoesHBox/BtnSairCasa" to="." method="_on_btn_sair_casa_pressed"]

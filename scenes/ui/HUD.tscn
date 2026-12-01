@@ -1,0 +1,51 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/HUD.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_hud")
+
+[node name="TopBar" type="PanelContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 44.0
+grow_horizontal = 2
+
+[node name="Margin" type="MarginContainer" parent="TopBar"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="HBox" type="HBoxContainer" parent="TopBar/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="TempoLabel" type="Label" parent="TopBar/Margin/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "DIA 1 • MANHÃ"
+
+[node name="GranaLabel" type="Label" parent="TopBar/Margin/HBox"]
+modulate = Color(0.55, 0.92, 0.62, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "R$ 0"
+
+[node name="EnergiaLabel" type="Label" parent="TopBar/Margin/HBox"]
+modulate = Color(0.98, 0.85, 0.45, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "EN 100/100"
+
+[node name="Spacer" type="Control" parent="TopBar/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RotaLabel" type="Label" parent="TopBar/Margin/HBox"]
+modulate = Color(0.76, 0.84, 0.98, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "CAP. 1"

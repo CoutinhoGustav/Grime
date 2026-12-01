@@ -1,0 +1,134 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://src/world/QuartoController.gd" id="1_qctrl"]
+[ext_resource type="PackedScene" path="res://scenes/entities/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://src/entities/NPCInteractable.gd" id="4_npc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_parede_h"]
+size = Vector2(280, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_parede_v"]
+size = Vector2(16, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_espelho"]
+size = Vector2(28, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bilhete"]
+size = Vector2(26, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_porta"]
+size = Vector2(36, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cama"]
+size = Vector2(54, 42)
+
+[node name="Quarto" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_qctrl")
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="Chao" type="ColorRect" parent="."]
+offset_left = 100.0
+offset_top = 45.0
+offset_right = 380.0
+offset_bottom = 225.0
+color = Color(0.16, 0.15, 0.18, 1)
+
+[node name="Tapete" type="ColorRect" parent="."]
+offset_left = 185.0
+offset_top = 110.0
+offset_right = 295.0
+offset_bottom = 175.0
+color = Color(0.27, 0.23, 0.31, 1)
+
+[node name="ParedeNorteVis" type="ColorRect" parent="."]
+offset_left = 100.0
+offset_top = 45.0
+offset_right = 380.0
+offset_bottom = 70.0
+color = Color(0.24, 0.25, 0.3, 1)
+
+[node name="CamaVis" type="ColorRect" parent="."]
+offset_left = 114.0
+offset_top = 74.0
+offset_right = 168.0
+offset_bottom = 116.0
+color = Color(0.42, 0.21, 0.25, 1)
+
+[node name="EspelhoVis" type="ColorRect" parent="."]
+offset_left = 226.0
+offset_top = 50.0
+offset_right = 254.0
+offset_bottom = 70.0
+color = Color(0.55, 0.72, 0.78, 1)
+
+[node name="GeladeiraVis" type="ColorRect" parent="."]
+offset_left = 330.0
+offset_top = 62.0
+offset_right = 362.0
+offset_bottom = 92.0
+color = Color(0.76, 0.78, 0.82, 1)
+
+[node name="PortaVis" type="ColorRect" parent="."]
+offset_left = 222.0
+offset_top = 215.0
+offset_right = 258.0
+offset_bottom = 227.0
+color = Color(0.52, 0.36, 0.24, 1)
+
+[node name="Limites" type="StaticBody2D" parent="."]
+
+[node name="Norte" type="CollisionShape2D" parent="Limites"]
+position = Vector2(240, 56)
+shape = SubResource("RectangleShape2D_parede_h")
+
+[node name="Sul" type="CollisionShape2D" parent="Limites"]
+position = Vector2(240, 232)
+shape = SubResource("RectangleShape2D_parede_h")
+
+[node name="Oeste" type="CollisionShape2D" parent="Limites"]
+position = Vector2(94, 135)
+shape = SubResource("RectangleShape2D_parede_v")
+
+[node name="Leste" type="CollisionShape2D" parent="Limites"]
+position = Vector2(386, 135)
+shape = SubResource("RectangleShape2D_parede_v")
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Espelho" type="Area2D" parent="Interactables"]
+position = Vector2(240, 74)
+script = ExtResource("4_npc")
+nome_exibicao = "Espelho"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Espelho"]
+shape = SubResource("RectangleShape2D_espelho")
+
+[node name="BilheteGeladeira" type="Area2D" parent="Interactables"]
+position = Vector2(346, 94)
+script = ExtResource("4_npc")
+nome_exibicao = "Bilhete na Geladeira"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/BilheteGeladeira"]
+shape = SubResource("RectangleShape2D_bilhete")
+
+[node name="Cama" type="Area2D" parent="Interactables"]
+position = Vector2(141, 95)
+script = ExtResource("4_npc")
+nome_exibicao = "Cama"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/Cama"]
+shape = SubResource("RectangleShape2D_cama")
+
+[node name="PortaRua" type="Area2D" parent="Interactables"]
+position = Vector2(240, 214)
+script = ExtResource("4_npc")
+nome_exibicao = "Sair pra Rua"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactables/PortaRua"]
+shape = SubResource("RectangleShape2D_porta")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(240, 145)

@@ -1,0 +1,48 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/entities/Player.gd" id="1_player"]
+[ext_resource type="Script" path="res://src/entities/PlayerSprite.gd" id="2_psprite"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(12, 7)
+
+[node name="Player" type="CharacterBody2D"]
+y_sort_enabled = true
+script = ExtResource("1_player")
+
+[node name="Sombra" type="ColorRect" parent="."]
+offset_left = -8.0
+offset_top = -3.0
+offset_right = 8.0
+offset_bottom = 2.0
+color = Color(0, 0, 0, 0.32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="PlayerSprite" type="Node2D" parent="."]
+texture_filter = 1
+script = ExtResource("2_psprite")
+
+[node name="RayInteracao" type="RayCast2D" parent="."]
+position = Vector2(0, -8)
+target_position = Vector2(0, 24)
+collide_with_areas = true
+hit_from_inside = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -14)
+zoom = Vector2(2.6, 2.6)
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+
+[node name="PromptLabel" type="Label" parent="."]
+visible = false
+offset_left = -64.0
+offset_top = -54.0
+offset_right = 64.0
+offset_bottom = -38.0
+theme_override_font_sizes/font_size = 9
+text = "[E] Interagir"
+horizontal_alignment = 1

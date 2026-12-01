@@ -1,0 +1,78 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/DialogueBox.gd" id="1_dbox"]
+
+[node name="DialogueBox" type="CanvasLayer"]
+layer = 50
+script = ExtResource("1_dbox")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -228.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 22
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="InnerMargin" type="MarginContainer" parent="MarginContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="RootHBox" type="HBoxContainer" parent="MarginContainer/PanelContainer/InnerMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PortraitBox" type="PanelContainer" parent="MarginContainer/PanelContainer/InnerMargin/RootHBox"]
+visible = false
+custom_minimum_size = Vector2(116, 116)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="PortraitRect" type="TextureRect" parent="MarginContainer/PanelContainer/InnerMargin/RootHBox/PortraitBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/PanelContainer/InnerMargin/RootHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="SpeakerLabel" type="Label" parent="MarginContainer/PanelContainer/InnerMargin/RootHBox/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "NARRADOR"
+
+[node name="BodyLabel" type="RichTextLabel" parent="MarginContainer/PanelContainer/InnerMargin/RootHBox/VBox"]
+custom_minimum_size = Vector2(0, 86)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 18
+theme_override_font_sizes/italics_font_size = 18
+bbcode_enabled = true
+text = "..."
+fit_content = true
+scroll_active = false
+
+[node name="ChoicesBox" type="VBoxContainer" parent="MarginContainer/PanelContainer/InnerMargin/RootHBox/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HintLabel" type="Label" parent="MarginContainer/PanelContainer/InnerMargin/RootHBox/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "[E / Enter] continuar"
+horizontal_alignment = 2
